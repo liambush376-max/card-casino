@@ -1,0 +1,30 @@
+# fly.io — multiplayer relay
+# Install CLI: https://fly.io/docs/hands-on/install-flyctl/
+# Then from repo root:
+#   fly launch --no-deploy
+#   fly deploy
+
+app = "card-casino-mp"
+primary_region = "sea"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
